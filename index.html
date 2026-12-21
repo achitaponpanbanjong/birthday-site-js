@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>สุขสันต์วันเกิด คุณกานต์ชนา</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Thai:wght@500;600;700&family=Sarabun:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=block" rel="stylesheet">
+  <link href="style.css" rel="stylesheet">
+</head>
+<body>
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- ปุ่มเพลง ใช้ร่วมกันทุกหน้า -->
+  <button type="button" id="bgm-toggle" class="music-btn global" aria-pressed="false" aria-label="เปิดหรือปิดเพลงประกอบ">
+    <span id="bgm-icon" class="material-symbols-outlined icon-md icon-primary" aria-hidden="true">music_off</span>
+  </button>
+
+  <!-- หน้าปก: แตะแล้วเพลงเริ่มเล่น (เบราว์เซอร์ไม่อนุญาตให้เล่นเสียงเองก่อนมีการแตะ) -->
+  <div id="intro" class="intro">
+    <span class="badge intro-date"><span class="material-symbols-outlined icon-sm" aria-hidden="true">cake</span><span>21 ธันวาคม 2569</span></span>
+
+    <article class="intro-card">
+      <div class="intro-icon">
+        <img src="images/hbd.png" alt="สุขสันต์วันเกิด" onerror="this.parentElement.classList.add('no-img'); this.remove()">
+        <span class="intro-fallback material-symbols-outlined filled icon-accent" aria-hidden="true">celebration</span>
+      </div>
+      <h1 class="title">สุขสันต์วันเกิด<br>คุณกานต์ชนา</h1>
+      <span class="divider" aria-hidden="true"></span>
+      
+      <button type="button" id="intro-btn" class="candle-btn" aria-label="แตะเทียนเพื่อเปิดการ์ด">
+        <span class="spark s1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c.6 6.2 5.8 11.4 12 12-6.2.6-11.4 5.8-12 12-.6-6.2-5.8-11.4-12-12C6.200 11.400 11.400 6.200 12 0z"/></svg></span><span class="spark s2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c.6 6.2 5.8 11.4 12 12-6.2.6-11.4 5.8-12 12-.6-6.2-5.8-11.4-12-12C6.200 11.400 11.400 6.200 12 0z"/></svg></span><span class="spark s3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c.6 6.2 5.8 11.4 12 12-6.2.6-11.4 5.8-12 12-.6-6.2-5.8-11.4-12-12C6.200 11.400 11.400 6.200 12 0z"/></svg></span><span class="spark s4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c.6 6.2 5.8 11.4 12 12-6.2.6-11.4 5.8-12 12-.6-6.2-5.8-11.4-12-12C6.200 11.400 11.400 6.200 12 0z"/></svg></span><span class="spark s5"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c.6 6.2 5.8 11.4 12 12-6.2.6-11.4 5.8-12 12-.6-6.2-5.8-11.4-12-12C6.200 11.400 11.400 6.200 12 0z"/></svg></span>
+        <svg class="candle" viewBox="0 0 60 130" aria-hidden="true">
+          <defs>
+            <radialGradient id="glow"><stop offset="0" stop-color="#FFD27A" stop-opacity=".85"/><stop offset="1" stop-color="#FFD27A" stop-opacity="0"/></radialGradient>
+            <linearGradient id="wax" x1="0" x2="1"><stop offset="0" stop-color="#F7C6CF"/><stop offset=".5" stop-color="#FFE9EC"/><stop offset="1" stop-color="#EBAEB9"/></linearGradient>
+          </defs>
+          <circle class="glow" cx="30" cy="26" r="26" fill="url(#glow)"/>
+          <path class="flame" d="M30 6c7 9 10 15 10 21a10 10 0 0 1-20 0c0-6 3-12 10-21z" fill="#FFB02E"/>
+          <path class="flame-in" d="M30 16c3.500 5 5 8 5 11a5 5 0 0 1-10 0c0-3 1.500-6 5-11z" fill="#FFF3B0"/>
+          <rect x="28.500" y="36" width="3" height="10" rx="1.500" fill="#5A3A2A"/>
+          <rect x="16" y="45" width="28" height="80" rx="5" fill="url(#wax)"/>
+          <path d="M16 56h28M16 72h28M16 88h28M16 104h28" stroke="#C0556B" stroke-width="5" stroke-opacity=".55" stroke-dasharray="7 5"/>
+        </svg>
+      </button>
+      <p class="candle-hint">แตะเทียนเพื่อเปิดการ์ด</p>
+    </article>
+  </div>
+
+  <section class="screen" id="welcome">
+  <div class="page welcome">
+      <header class="welcome-top">
+        <span class="badge"><span class="material-symbols-outlined icon-sm" aria-hidden="true">cake</span><span>21 ธ.ค. 2521 • 48 ปี</span></span>
+      </header>
+
+      <main class="welcome-main">
+        <div class="welcome-head">
+          <p class="name-en">Happy Birthday, Karnchana</p>
+          <h1 class="title">สุขสันต์วันเกิด<br>คุณกานต์ชนา</h1>
+          <span class="divider" aria-hidden="true"></span>
+          <p class="subtitle">แฮปๆจ้า คุณกานต์ รวยๆ เจริญๆ</p>
+        </div>
+
+        <article class="panel photo-card" aria-label="กรอบรูปคุณแม่">
+          <div class="frame ratio-4-3">
+            <span class="material-symbols-outlined icon-lg icon-primary" aria-hidden="true">add_a_photo</span>
+            <span class="frame-title">ใส่รูปคุณกานต์ชนา</span>
+            <span class="frame-hint">เลือกรูปที่ยิ้มสดใสที่สุด</span>
+            <img class="cover" src="images/index.jpg" onerror="this.remove()" alt="คุณกานต์ชนา">
+          </div>
+          <div class="video-info"><strong></strong><span>21 ธันวาคม 2569</span></div>
+        </article>
+      </main>
+
+      <footer>
+        <a href="#photos" class="btn-main"><span class="material-symbols-outlined" aria-hidden="true">photo_library</span><span>หน้าถัดไป</span></a>
+      </footer>
+    </div>
+  </section>
+
+  <section class="screen" id="photos" hidden>
+  <div class="page album-page">
+      <header class="topbar">
+        <a href="#welcome" class="back-link"><span class="material-symbols-outlined icon-md" aria-hidden="true">arrow_back</span><span>กลับหน้าแรก</span></a>
+      </header>
+
+      <main class="main">
+        <h1 class="title">Memories of Karnchana</h1>
+
+        <section class="album" aria-label="อัลบั้มภาพและวิดีโอ">
+          <div class="swipe-hint"><span class="material-symbols-outlined icon-md icon-primary" aria-hidden="true">360</span><span>ปัดซ้าย-ขวาเพื่อหมุนดูครบ 360°</span></div>
+
+          <div id="stage" class="stage">
+            <div id="ring" class="ring"></div>
+          </div>
+
+          <div class="panel controls">
+            <button type="button" id="prev-btn" class="arrow-btn" aria-label="ภาพก่อนหน้า"><span class="material-symbols-outlined" aria-hidden="true">chevron_left</span></button>
+            <div id="dots" class="dots"></div>
+            <button type="button" id="next-btn" class="arrow-btn" aria-label="ภาพถัดไป"><span class="material-symbols-outlined" aria-hidden="true">chevron_right</span></button>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        <a href="#cake" class="btn-main"><span>หน้าถัดไป</span><span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+      </footer>
+    </div>
+  </section>
+
+  <section class="screen" id="cake" hidden>
+  <div class="page">
+      <header class="topbar">
+        <a href="#photos" class="back-link"><span class="material-symbols-outlined icon-md" aria-hidden="true">arrow_back</span><span>กลับไปดูรูปและวิดีโอ</span></a>
+      </header>
+
+      <main class="main">
+        <div class="center">
+          <span class="badge"><span class="material-symbols-outlined icon-sm" aria-hidden="true">cake</span><span>21 ธันวาคม 2521 • ครบ 48 ปี</span></span>
+          <h1 class="title">อธิษฐานแล้วเป่าเทียน</h1>
+        </div>
+
+        <article class="panel cake-card">
+          <div id="cake-stage" class="cake-stage">
+            <div id="sparks" class="cake-sparks" aria-hidden="true"></div>
+            <div id="candles" class="cake-candles"></div>
+
+            <svg id="cake-svg" class="cake-svg" viewBox="0 62 260 158" role="img" aria-label="เค้กวันเกิด">
+              <defs>
+                <radialGradient id="cglow"><stop offset="0" stop-color="#FFD27A" stop-opacity=".9"/><stop offset="1" stop-color="#FFD27A" stop-opacity="0"/></radialGradient>
+              </defs>
+              <ellipse cx="130" cy="208" rx="122" ry="9" fill="#E8D6CF"/>
+              <ellipse cx="130" cy="205" rx="118" ry="8" fill="#F5E9E4"/>
+              <!-- ชั้นล่าง -->
+              <rect x="20" y="126" width="220" height="76" rx="12" fill="#F7C6CF"/>
+              <rect x="20" y="126" width="220" height="14" rx="8" fill="#FFFFFF"/>
+              <g fill="#FFFFFF"><circle cx="30" cy="140" r="9"/><circle cx="48" cy="140" r="9"/><circle cx="66" cy="140" r="9"/><circle cx="84" cy="140" r="9"/><circle cx="102" cy="140" r="9"/><circle cx="120" cy="140" r="9"/><circle cx="138" cy="140" r="9"/><circle cx="156" cy="140" r="9"/><circle cx="174" cy="140" r="9"/><circle cx="192" cy="140" r="9"/><circle cx="210" cy="140" r="9"/><circle cx="228" cy="140" r="9"/></g>
+              <text x="130" y="176" text-anchor="middle" font-family="Sarabun, sans-serif" font-size="15" font-weight="600" fill="#6E2131" letter-spacing="1.5">HAPPY BIRTHDAY</text>
+              <g><circle cx="44" cy="190" r="2.500" fill="#FFD27A"/><circle cx="76" cy="186" r="2.500" fill="#9ED8C6"/><circle cx="104" cy="192" r="2.500" fill="#FFFFFF"/><circle cx="156" cy="192" r="2.500" fill="#FFD27A"/><circle cx="184" cy="186" r="2.500" fill="#9ED8C6"/><circle cx="216" cy="190" r="2.500" fill="#FFFFFF"/></g>
+              <!-- ชั้นบน -->
+              <rect x="56" y="88" width="148" height="44" rx="10" fill="#FFE9EC"/>
+              <rect x="56" y="88" width="148" height="12" rx="8" fill="#FFFFFF"/>
+              <g fill="#FFFFFF"><circle cx="64" cy="100" r="8"/><circle cx="80" cy="100" r="8"/><circle cx="96" cy="100" r="8"/><circle cx="112" cy="100" r="8"/><circle cx="128" cy="100" r="8"/><circle cx="144" cy="100" r="8"/><circle cx="160" cy="100" r="8"/><circle cx="176" cy="100" r="8"/><circle cx="192" cy="100" r="8"/></g>
+              <circle cx="88" cy="122" r="3" fill="#E9B44C"/><circle cx="130" cy="124" r="3" fill="#E9B44C"/><circle cx="172" cy="122" r="3" fill="#E9B44C"/>
+              <!-- เชอร์รี่ -->
+              <g stroke="#2F6B3F" stroke-width="2" fill="none" stroke-linecap="round"><path d="M92 86q6-10 14-14"/><path d="M130 86q0-10 4-14"/><path d="M168 86q-6-10-14-14"/></g>
+              <g fill="#D63A55"><circle cx="92" cy="86" r="7"/><circle cx="130" cy="86" r="7"/><circle cx="168" cy="86" r="7"/></g>
+              <g fill="#FFFFFF" opacity=".7"><circle cx="90" cy="83" r="1.800"/><circle cx="128" cy="83" r="1.800"/><circle cx="166" cy="83" r="1.800"/></g>
+            </svg>
+
+            <div id="blown-badge" class="blown" hidden>
+              <span class="material-symbols-outlined icon-lg filled" aria-hidden="true">auto_awesome</span>
+              <span>อธิษฐานเรียบร้อยแล้ว</span>
+            </div>
+          </div>
+
+          <div class="cake-text">
+            <p id="cake-status">หลับตาอธิษฐานสิ่งดีๆ แล้วแตะเทียนแต่ละเล่มเพื่อเป่า</p>
+            <button type="button" id="blow-btn" class="btn-main"><span class="material-symbols-outlined" aria-hidden="true">air</span><span>เป่าเทียนทุกเล่ม</span></button>
+          </div>
+        </article>
+      </main>
+
+      <footer>
+        <a href="#wishes" class="btn-main btn-outline"><span>หน้าถัดไป</span><span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+      </footer>
+    </div>
+  </section>
+
+  <section class="screen" id="wishes" hidden>
+  <div class="page wishes-page">
+      <header class="topbar">
+        <a href="#cake" class="back-link"><span class="material-symbols-outlined icon-md" aria-hidden="true">arrow_back</span><span>กลับไปหน้าเป่าเค้ก</span></a>
+      </header>
+
+      <main class="main">
+        <section class="center">
+          <h1 class="title">Hapๆ na jaaa</h1>
+          <p class="subtitle"></p>
+        </section>
+
+        <section class="wishes" aria-label="คำอวยพรด้านบน">
+          <div class="wish left cream"><span class="material-symbols-outlined icon-sm filled" aria-hidden="true">favorite</span><span>ขอให้คุณกานต์แข็งแรงที่สุดในโลก</span></div>
+          <div class="wish right white"><span class="material-symbols-outlined icon-sm icon-accent filled" aria-hidden="true">auto_awesome</span><span>มีความสุขมากๆ</span></div>
+          <div class="wish middle pink"><span class="material-symbols-outlined icon-sm icon-primary" aria-hidden="true">sentiment_satisfied</span><span>ยิ้มเยอะๆ ในทุกวัน ในทุกเรื่อง</span></div>
+        </section>
+
+        <article class="panel" aria-label="คลิปวิดีโออวยพร">
+          <div id="video-frame" class="frame ratio-16-9 video-frame">
+            <video id="video" src="videos/wish.mp4" playsinline preload="metadata"></video>
+            <button type="button" id="video-cover" class="video-cover" aria-label="เล่นคลิปอวยพร">
+              <span class="play-circle"><span class="material-symbols-outlined filled" aria-hidden="true">play_arrow</span></span>
+              <span id="video-meta" class="video-meta">คลิปอวยพร</span>
+            </button>
+          </div>
+          <div class="video-info"><strong>Achitapon❤️</strong><span>21 ธ.ค. 2569</span></div>
+        </article>
+
+        <section class="wishes" aria-label="คำอวยพรด้านล่าง">
+          <div class="wish right cream"><span class="material-symbols-outlined icon-sm filled" aria-hidden="true">cake</span><span>48 ปีที่อบอุ่นและมีความสุข</span></div>
+          <div class="wish left white"><span class="material-symbols-outlined icon-sm icon-accent filled" aria-hidden="true">spa</span><span>เก่งมาก ทำได้ดีแล้ว</span></div>
+          <div class="wish middle pink"><span class="material-symbols-outlined icon-sm icon-primary filled" aria-hidden="true">celebration</span><span>กอดๆน้าา รักๆๆ</span></div>
+        </section>
+      </main>
+
+      <footer>
+        <a href="#welcome" class="btn-main"><span class="material-symbols-outlined" aria-hidden="true">home</span><span>กลับไปหน้าแรก</span></a>
+      </footer>
+    </div>
+  </section>
+
+  <script src="js/music.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/photos.js"></script>
+  <script src="js/cake.js"></script>
+  <script src="js/wishes.js"></script>
+</body>
+</html>
