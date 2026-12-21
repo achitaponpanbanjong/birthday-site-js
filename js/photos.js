@@ -1,16 +1,16 @@
 // แก้ชื่อไฟล์และคำบรรยายได้ที่นี่
 const allItems = [
-  { file: 'images/photo1.jpg',   title: 'รอยยิ้มของคุณกานต์ชนา' },
-  { file: 'videos/video2.mp4', title: 'คลิปจากลูกสาว', hint: 'ใส่คลิปจากลูกสาว' },
-  { file: 'images/photo2.jpg',   title: 'วันพิเศษกับลูกๆ' },
-  { file: 'videos/video3.mp4', title: 'คลิปจากลูกสาว', hint: 'ใส่คลิปจากลูกสาว' },
-  { file: 'images/photo3.png',   title: 'ทริปเที่ยวด้วยกัน' },
-  { file: 'videos/video5.mp4',      title: 'คลิปจากลูกชาย', hint: 'ใส่คลิปจากลูกชาย' },
-  { file: 'videos/video4.mp4', title: 'คลิปจากลูกสาว', hint: 'ใส่คลิปจากลูกสาว' },
-  { file: 'images/photo4.png',   title: 'มื้ออาหารแสนอร่อย' },
-  { file: 'videos/video6.mp4',      title: 'คลิปจากลูกชาย', hint: 'ใส่คลิปจากลูกชาย' },
-  { file: 'images/photo5.png',   title: 'มื้ออาหารแสนอร่อย' },
-  { file: 'videos/video1.mp4',   title: 'คลิปอวยพรจากครอบครัว', hint: 'ใส่คลิปวิดีโอรวมครอบครัว' },
+  { file: 'images/photo1.jpg',   title: '' },
+  { file: 'videos/video2.mp4', title: '', hint: 'ใส่คลิปจากลูกสาว' },
+  { file: 'images/photo2.jpg',   title: '' },
+  { file: 'videos/video3.mp4', title: '', hint: 'ใส่คลิปจากลูกสาว' },
+  { file: 'images/photo3.png',   title: '' },
+  { file: 'videos/video5.mp4',      title: '', hint: 'ใส่คลิปจากลูกชาย' },
+  { file: 'videos/video4.mp4', title: '', hint: 'ใส่คลิปจากลูกสาว' },
+  { file: 'images/photo4.png',   title: '' },
+  { file: 'videos/video6.mp4',      title: '', hint: 'ใส่คลิปจากลูกชาย' },
+  { file: 'images/photo5.png',   title: '' },
+  { file: 'videos/video1.mp4',   title: '', hint: 'ใส่คลิปวิดีโอรวมครอบครัว' },
 ];
 
 // รายการที่ใช้จริง = เฉพาะไฟล์ที่มีอยู่และเปิดได้ (ไฟล์ที่ไม่มีจะถูกข้าม ไม่โชว์กรอบว่าง)
